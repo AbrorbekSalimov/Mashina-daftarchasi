@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mashina daftarchasi</title>
+<meta name="claude:search" content="Haydovchilar uchun mashina daftarchasi (MD), o‘zbek, rus va ingliz tillarida. Xarajatlar yoziladi, moy, sug‘urta va texko‘rik muddati ko‘rsatiladi.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="MD">
+<style>
+:root{--bg:#f3f5f6;--card:#fff;--ink:#10181c;--mute:#5d6b72;--line:#dde3e6;--acc:#0c7a63;--on:#fff;--bad:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme=dark]{--bg:#0c1215;--card:#151e23;--ink:#edf2f4;--mute:#93a3ab;--line:#26343b;--acc:#43c2a3;--on:#06201a;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:20px 16px 110px}
+h1{font-size:24px;margin:0 0 16px;letter-spacing:-.02em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row span,small{color:var(--mute)}.row b{text-align:right}.bad{color:var(--bad)}
+.total{padding:18px 16px}.total b{display:block;font-size:32px}
+label{display:block;padding:10px 0;font-size:14px;color:var(--mute)}
+input,select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;margin-top:4px}
+button{cursor:pointer;font-weight:600}.main{background:var(--acc);border-color:var(--acc);color:var(--on);margin:8px 0 12px}
+.del{width:auto;padding:2px 8px;font-size:13px}
+nav{position:fixed;inset:auto 0 0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+nav button{border:0;background:none;margin:0;padding:6px 0;font-size:11px;color:var(--mute)}
+nav svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+nav button[aria-current=page]{color:var(--acc)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+<section id="pay" hidden><h1 data-t="payh"></h1><label><span data-t="lang"></span><select class="lang"></select></label><div class="card"><p data-t="paytext"></p><div id="payinfo"></div></div><form class="card" id="cf"><label><span data-t="code"></span><input id="code" required autocomplete="off"></label><p id="err" class="bad" role="alert"></p><button class="main" data-t="open"></button></form></section>
+<section id="reg" hidden>
+<h1 data-t="hello"></h1>
+<label><span data-t="lang"></span><select class="lang"></select></label>
+<form class="card" id="rf">
+<label><span data-t="first"></span><input id="first" required maxlength="40" pattern=".*\S.*"></label>
+<label><span data-t="last"></span><input id="last" required maxlength="40" pattern=".*\S.*"></label>
+<label><span data-t="year"></span><input id="year" type="number" required min="1930" ></label>
+<p data-t="price"></p>
+<button class="main" data-t="start"></button>
+</form>
+<small data-t="local"></small>
+</section>
+<section data-tab="home"><h1 id="who"></h1><p id="trial"></p><div class="card total"><span data-t="month"></span><b id="sum"></b></div><div class="card" id="status"></div></section>
+<section data-tab="add"><h1 data-t="add"></h1><form class="card" id="f">
+<label><span data-t="type"></span><select id="type"></select></label>
+<label><span data-t="date"></span><input id="date" type="date" required></label>
+<label><span data-t="at"></span><input id="at" type="number" min="0" required></label>
+<label><span data-t="cost"></span><input id="cost" type="number" min="0" required></label>
+<button class="main" data-t="save"></button></form></section>
+<section data-tab="log"><h1 data-t="log"></h1><div class="card" id="rows"></div></section>
+<section data-tab="car"><h1 data-t="car"></h1><div class="card">
+<label><span data-t="name"></span><input id="car"></label>
+<label><span data-t="km"></span><input id="km" type="number" min="0"></label>
+<label><span data-t="every"></span><input id="every" type="number" min="1000"></label>
+<label><span data-t="ins"></span><input id="ins" type="date"></label>
+<label><span data-t="tex"></span><input id="tex" type="date"></label></div></section>
+<section data-tab="set"><h1 data-t="set"></h1><div class="card">
+<label><span data-t="lang"></span><select class="lang"></select></label>
+<label><span data-t="theme"></span><select id="theme"><option value="light" data-t="light"></option><option value="dark" data-t="dark"></option></select></label>
+<label><span data-t="snow"></span><select id="sn"><option value="1" data-t="on"></option><option value="0" data-t="off"></option></select></label></div>
+<div class="card"><p id="me"></p><p id="trial2"></p><p data-t="price"></p></div><small data-t="local"></small></section>
+</main>
+<nav></nav>
+<script>
+// TO‘LOV MA’LUMOTLARI: qo‘shtirnoq ichiga yozing. CVV yoki SMS kodni hech qachon yozmang.
+const CARD='5614 6816 2249 8834',OWNER='Egamova Nigoraxon',TELEGRAM='@Abrorsalimo';
+const PUB={"key_ops":["verify"],"ext":true,"kty":"EC","x":"wCtUONonEYvmvBXs2pAAe44asl38t3te-wJN5fg16Fk","y":"RG7GqqNhD5gHIV7qadzqz_52yk9BvZmn_8rf2H8FEgM","crv":"P-256"};
+const T={payh:['Bepul davr tugadi','Бесплатный период окончен','Your free period has ended'],paytext:['Davom etish uchun 25 000 so‘m to‘lang, chek va ID raqamingizni yuboring. Sizga 30 kunlik kod beriladi.','Чтобы продолжить, оплатите 25 000 сум и отправьте чек и ваш ID. Вы получите код на 30 дней.','To continue, pay 25,000 UZS and send the receipt with your ID. You will get a 30-day code.'],code:['Faollashtirish kodi','Код активации','Activation code'],open:['Ochish','Открыть','Unlock'],bad:['Kod noto‘g‘ri yoki muddati o‘tgan','Код неверный или просрочен','Invalid or expired code'],card:['Karta','Карта','Card'],owner:['Qabul qiluvchi','Получатель','Recipient'],soon:['To‘lov ma’lumoti hali kiritilmagan','Реквизиты пока не указаны','Payment details are not set yet'],paid:['Obuna: {n} kun qoldi','Подписка: осталось {n} дн.','Subscription: {n} days left'],snow:['Qor effekti','Эффект снега','Snow effect'],on:['Yoqilgan','Включён','On'],off:['O‘chirilgan','Выключен','Off'],hello:['Ro‘yxatdan o‘tish','Регистрация','Sign up'],first:['Ism','Имя','First name'],last:['Familiya','Фамилия','Last name'],year:['Tug‘ilgan yil','Год рождения','Birth year'],start:['Davom etish','Продолжить','Continue'],
+price:['Birinchi 30 kun bepul. Keyin oyiga 25 000 so‘m.','Первые 30 дней бесплатно. Затем 25 000 сум в месяц.','First 30 days free. Then 25,000 UZS per month.'],
+local:['Ma’lumotlar faqat shu qurilmada saqlanadi.','Данные хранятся только на этом устройстве.','Data is stored only on this device.'],
+home:['Asosiy','Главная','Home'],add:['Yangi xarajat','Новый расход','New expense'],log:['Tarix','История','History'],car:['Mashinam','Мой авто','My car'],set:['Sozlamalar','Настройки','Settings'],
+lang:['Til','Язык','Language'],theme:['Ko‘rinish','Оформление','Appearance'],light:['Yorug‘ (oq)','Светлая','Light'],dark:['Qorong‘u (qora)','Тёмная','Dark'],
+type:['Xarajat turi','Тип расхода','Expense type'],date:['Sana','Дата','Date'],at:['Spidometr, km','Пробег, км','Odometer, km'],cost:['Summa, so‘m','Сумма, сум','Amount, UZS'],save:['Saqlash','Сохранить','Save'],
+name:['Mashina rusumi','Модель авто','Car model'],km:['Hozirgi probeg, km','Текущий пробег, км','Current mileage, km'],every:['Moy almashtirish oralig‘i, km','Интервал замены масла, км','Oil change interval, km'],ins:['Sug‘urta tugash sanasi','Страховка до','Insurance expires'],tex:['Texko‘rik tugash sanasi','Техосмотр до','Inspection expires'],
+oil:['Moy almashtirish','Замена масла','Oil change'],insn:['Sug‘urta','Страховка','Insurance'],texn:['Texko‘rik','Техосмотр','Inspection'],month:['Shu oydagi xarajat','Расходы за месяц','Spent this month'],
+none:['Kiritilmagan','Не указано','Not set'],over:['Muddati o‘tgan','Просрочено','Overdue'],days:['kun qoldi','дн. осталось','days left'],left:['km qoldi','км осталось','km left'],empty:['Hali yozuv yo‘q','Записей пока нет','No entries yet'],del:['O‘chirish','Удалить','Delete'],sure:['Aniqmi?','Точно?','Sure?'],
+free:['Bepul davr: {n} kun qoldi','Бесплатный период: осталось {n} дн.','Free period: {n} days left'],ended:['Bepul davr tugadi. Obuna oyiga 25 000 so‘m. To‘lov hali ulanmagan.','Бесплатный период окончен. Подписка 25 000 сум в месяц. Оплата пока не подключена.','Free period ended. 25,000 UZS per month. Payments are not connected yet.'],
+fail:['Saqlab bo‘lmadi','Не удалось сохранить','Could not save']};
+const TYPES=[['Moy almashtirish','Замена масла','Oil change'],['Yoqilg‘i','Топливо','Fuel'],['Ta’mirlash','Ремонт','Repair'],['Ehtiyot qism','Запчасти','Parts'],['Yuvish','Мойка','Car wash'],['Boshqa','Другое','Other']];
+const $=id=>document.getElementById(id),all=s=>document.querySelectorAll(s),KEY='daftar';
+let d={every:8000,log:[],lang:0,theme:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'},tab='home';
+try{Object.assign(d,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+d.log.forEach(r=>{if(typeof r.type==='string')r.type=Math.max(0,TYPES.findIndex(t=>t[0]===r.type))});
+const t=k=>T[k][d.lang],save=()=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){alert(t('fail'))}};
+const num=n=>Number(n).toLocaleString('ru-RU'),money=n=>num(n)+' '+['so‘m','сум','UZS'][d.lang],today=()=>new Date().toLocaleDateString('sv');
+function row(box,a,b,bad){const e=document.createElement('div');e.className='row';const s=document.createElement('span'),v=document.createElement('b');s.textContent=a;v.textContent=b;if(bad)v.className='bad';e.append(s,v);box.append(e);return e}
+function due(k,date){if(!date)return row($('status'),t(k),t('none'));const n=Math.round((new Date(date)-new Date(today()))/864e5);row($('status'),t(k),n<0?t('over'):n+' '+t('days'),n<=14)}
+function render(){
+document.documentElement.dataset.theme=d.theme;document.documentElement.lang=['uz','ru','en'][d.lang];
+all('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+all('.lang').forEach(s=>s.value=d.lang);$('theme').value=d.theme;
+const i=$('type').selectedIndex;$('type').replaceChildren(...TYPES.map((x,n)=>new Option(x[d.lang],n)));$('type').selectedIndex=Math.max(0,i);
+$('reg').hidden=!!d.user;d.id=d.id||crypto.randomUUID().slice(0,8).toUpperCase();d.seen=Math.max(d.seen||0,Date.now());d.snow=d.snow??([11,0,1].includes(new Date().getMonth())?1:0);$('sn').value=d.snow;
+const free=d.user?30-Math.floor((d.seen-d.user.since)/864e5):30,paid=Math.ceil(((d.paid||0)-d.seen)/864e5),locked=!!d.user&&free<=0&&paid<=0;
+$('pay').hidden=!locked;document.querySelector('nav').hidden=!d.user||locked;if(d.user)save();
+$('payinfo').textContent='';if(CARD){row($('payinfo'),t('card'),CARD);row($('payinfo'),t('owner'),OWNER)}else row($('payinfo'),t('soon'),'');if(TELEGRAM)row($('payinfo'),'Telegram',TELEGRAM);row($('payinfo'),'ID',d.id);
+all('[data-tab]').forEach(s=>s.hidden=!d.user||locked||s.dataset.tab!==tab);
+all('[data-go]').forEach(b=>{b.lastChild.textContent=b.dataset.go==='add'?['Yozish','Добавить','Add'][d.lang]:t(b.dataset.go);b.setAttribute('aria-current',b.dataset.go===tab?'page':'false')});
+if(!d.user||locked){if(locked)$('who').textContent=$('sum').textContent=$('status').textContent=$('rows').textContent='';return}
+$('who').textContent=d.user.first+' '+d.user.last;$('me').textContent=$('who').textContent+', '+d.user.year;
+$('trial').textContent=$('trial2').textContent=(paid>0?t('paid').replace('{n}',paid):t('free').replace('{n}',free))+' · ID: '+d.id;
+$('sum').textContent=money(d.log.filter(r=>r.date.startsWith(today().slice(0,7))).reduce((s,r)=>s+(r.cost??r.sum??0),0));
+$('status').textContent='';
+const o=d.log.filter(r=>r.type===0).sort((a,b)=>b.at-a.at)[0];
+if(o&&d.km){const l=o.at+Number(d.every)-d.km;row($('status'),t('oil'),l<0?t('over'):num(l)+' '+t('left'),l<=500)}else row($('status'),t('oil'),t('none'));
+due('insn',d.ins);due('texn',d.tex);
+$('rows').textContent='';if(!d.log.length)row($('rows'),t('empty'),'');
+[...d.log].sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{const e=row($('rows'),TYPES[r.type][d.lang]+' · '+r.date+' · '+num(r.at)+' km',money(r.cost??r.sum??0));const b=document.createElement('button');b.className='del';b.textContent=t('del');
+b.onclick=()=>{if(b.textContent!==t('sure')){b.textContent=t('sure');return}d.log.splice(d.log.indexOf(r),1);save();render()};e.lastChild.append(document.createElement('br'),b)});
+}
+const icons={home:'M3 11l9-8 9 8v10H3z',add:'M12 5v14M5 12h14',log:'M5 6h14M5 12h14M5 18h14',car:'M4 17v-5l2-5h12l2 5v5zM4 12h16M7 17v3M17 17v3',set:'M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6'};
+document.querySelector('nav').innerHTML=Object.entries(icons).map(([k,p])=>`<button data-go="${k}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg><span></span></button>`).join('');
+all('[data-go]').forEach(b=>b.onclick=()=>{tab=b.dataset.go;render();scrollTo(0,0)});
+all('.lang').forEach(s=>{['O‘zbekcha','Русский','English'].forEach((x,n)=>s.add(new Option(x,n)));s.onchange=()=>{d.lang=+s.value;save();render()}});
+$('theme').onchange=()=>{d.theme=$('theme').value;save();render()};
+['car','km','every','ins','tex'].forEach(k=>{$(k).value=d[k]??'';$(k).onchange=()=>{d[k]=$(k).value;save();render()}});
+$('rf').onsubmit=e=>{e.preventDefault();d.user={first:$('first').value.trim(),last:$('last').value.trim(),year:$('year').value,since:Date.now()};save();render()};
+$('date').value=today();
+$('f').onsubmit=e=>{e.preventDefault();const r={type:+$('type').value,date:$('date').value,at:+$('at').value,cost:+$('cost').value};d.log.push(r);if(r.at>(+d.km||0)){d.km=r.at;$('km').value=r.at}save();$('at').value=$('cost').value='';tab='log';render()};
+$('sn').onchange=()=>{d.snow=+$('sn').value;save();render()};
+$('cf').onsubmit=async e=>{e.preventDefault();$('err').textContent='';try{const [end,sig]=$('code').value.trim().split('.'),key=await crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']),bytes=Uint8Array.from(atob(sig.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,bytes,new TextEncoder().encode(d.id+'|'+end))||+end<=Date.now())throw 0;d.paid=+end;$('code').value='';save();render()}catch(x){$('err').textContent=t('bad')}};
+const sc=$('snow'),sx=sc.getContext('2d'),fl=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.2,v:.0004+Math.random()*.0009}));
+(function snow(){if(sc.width!==innerWidth||sc.height!==innerHeight){sc.width=innerWidth;sc.height=innerHeight}sx.clearRect(0,0,sc.width,sc.height);
+if(d.snow&&!matchMedia('(prefers-reduced-motion:reduce)').matches){sx.fillStyle=d.theme==='dark'?'rgba(255,255,255,.55)':'rgba(110,145,180,.45)';for(const f of fl){f.y=(f.y+f.v)%1;sx.beginPath();sx.arc(f.x*sc.width+Math.sin(f.y*12+f.r)*10,f.y*sc.height,f.r,0,7);sx.fill()}}requestAnimationFrame(snow)})();
+render();
+setInterval(()=>{if(d.user&&$('pay').hidden)render()},36e5);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
